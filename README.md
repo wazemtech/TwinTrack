@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TwinTrack — Dual-Track Web Call Recorder
 
-## Getting Started
+Lightweight browser-based 2-speaker call recorder built with **Next.js (Static Export) + React + TypeScript + Tailwind CSS**.  
+Captures untouched uncompressed **16-bit Linear PCM WAV** tracks locally via `AudioWorkletNode` and transfers the Guest track directly to the Host over a **WebRTC DataChannel** — zero cloud audio storage needed.
 
-First, run the development server:
+## Project Modes (Neutral Codes)
+
+- **`TS-101`** (`/?task=TS-101`) — **48 kHz, 16-bit PCM WAV**, quiet room natural Hindi conversation, outputs 3 WAVs + session JSON.
+- **`TS-102`** (`/?task=TS-102`) — **16 kHz native, 16-bit PCM WAV**, 11 Indic languages, Track A / B1 / B2 picker, outputs 3 WAVs + strict 9-column `metadata.csv`.
+
+## Key Features
+
+- **100% Client-Side Audio:** Raw `AudioWorkletProcessor` (`public/pcm-worklet.js`) writes Int16 Linear PCM directly with zero `MediaRecorder`/MP3/AAC/Opus compression.
+- **Forced Raw Mic Flags:** `echoCancellation: false`, `noiseSuppression: false`, `autoGainControl: false` with live diagnostic verification.
+- **Safety Warnings:** Bluetooth headset detection and `16 kHz` browser resampling detection.
+- **No Clap Needed:** 3× WebRTC `ping/pong` RTT sync aligns Left (`Host`) and Right (`Guest`) channels automatically inside the stereo reference WAV.
+- **Crash-Safe Storage:** IndexedDB chunk buffering + recovery banner if a tab refreshes unexpectedly.
+- **Wake Lock Support:** Keeps mobile screens awake while recording.
+- **Optional TURN Relay:** Configurable directly via the **Network** modal for strict 4G/5G NAT environments.
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
+- `http://localhost:3000/?task=TS-101`
+- `http://localhost:3000/?task=TS-102`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build & Verify
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+`next.config.ts` is configured with `output: "export"`, producing a pure static bundle in `out/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Option 1: GitHub + Vercel Dashboard (Recommended)
+1. Push this repository to GitHub (or GitLab / Bitbucket).
+2. Import the repository in [Vercel](https://vercel.com/new).
+3. Keep the default **Next.js** framework preset (no environment variables required).
+4. Click **Deploy** — Vercel automatically serves `out/` over HTTPS with headers from `vercel.json` (including `Permissions-Policy: microphone=(self)` and `/pcm-worklet.js` MIME headers).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Option 2: Vercel CLI
+```bash
+npm i -g vercel
+vercel --prod
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> **Note:** Real mobile devices require **HTTPS** (provided automatically by Vercel) for `getUserMedia` microphone capture and Screen Wake Lock API.
