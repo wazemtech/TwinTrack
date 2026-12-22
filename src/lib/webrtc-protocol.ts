@@ -1,7 +1,7 @@
 import type { DataConnection } from "peerjs";
 import type { NetworkConfig, TaskCode } from "./types";
 
-const NET_CONFIG_KEY = "twintrack_network_cfg_v1";
+const NET_CONFIG_KEY = "teanbris_network_cfg_v1";
 
 export const DEFAULT_NETWORK_CONFIG: NetworkConfig = {
   peerHost: "",
@@ -79,7 +79,7 @@ export function normalizeSessionCode(sessionId: string): string {
 
 export function buildHostPeerId(taskCode: TaskCode, sessionId: string): string {
   const code = normalizeSessionCode(sessionId).replace(/[^A-Z0-9]/g, "").toLowerCase();
-  return `twintrack-${taskCode.toLowerCase().replace(/[^a-z0-9]/g, "")}-${code}`;
+  return `teanbris-${taskCode.toLowerCase().replace(/[^a-z0-9]/g, "")}-${code}`;
 }
 
 export function buildGuestPeerId(taskCode: TaskCode, sessionId: string): string {

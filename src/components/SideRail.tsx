@@ -75,7 +75,7 @@ export function SideRail({ phase, onOpenSettings, onScrollTo }: SideRailProps) {
     >
       {/* Top monogram badge */}
       <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-xs font-bold tracking-tight text-white shadow-[0_6px_18px_-6px_rgba(17,19,24,0.45)]">
-        TT
+        TS
       </div>
 
       {/* Circular icon pills */}

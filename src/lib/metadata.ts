@@ -1,6 +1,6 @@
 import type { MicDiagnostics, SpeakerProfile, TaskCode } from "./types";
 
-const SPEAKER_UUID_KEY = "twintrack_speaker_uuid_v1";
+const SPEAKER_UUID_KEY = "teanbris_speaker_uuid_v1";
 
 /**
  * Generates or retrieves a persistent UUID for this speaker/browser profile.

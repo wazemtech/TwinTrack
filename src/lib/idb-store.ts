@@ -1,6 +1,6 @@
 import type { RecoverySessionInfo, Role, TaskCode } from "./types";
 
-const DB_NAME = "twintrack-recorder-idb-v1";
+const DB_NAME = "teanbris-recorder-idb-v1";
 const DB_VERSION = 1;
 const STORE_META = "sessions";
 const STORE_CHUNKS = "chunks";

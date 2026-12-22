@@ -6,7 +6,7 @@ export default function HomePage() {
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center bg-canvas text-xs text-ink-muted">
-          Loading TwinTrack…
+          Loading Teanbris Studio…
         </div>
       }
     >

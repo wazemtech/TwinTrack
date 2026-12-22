@@ -1,4 +1,4 @@
-# TwinTrack — Dual-Track Web Call Recorder
+# Teanbris Studio — Dual-Track Web Call Recorder
 
 Lightweight browser-based 2-speaker call recorder built with **Next.js (Static Export) + React + TypeScript + Tailwind CSS**.  
 Captures untouched uncompressed **16-bit Linear PCM WAV** tracks locally via `AudioWorkletNode` and transfers the Guest track directly to the Host over a **WebRTC DataChannel** — zero cloud audio storage needed.

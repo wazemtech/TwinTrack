@@ -21,11 +21,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "TwinTrack — Dual-Track Call Recorder",
+  title: "Teanbris Studio — Dual-Track Call Recorder",
   description:
     "Lightweight browser-based 2-speaker call recorder capturing untouched Linear PCM WAV files directly on device.",
   openGraph: {
-    title: "TwinTrack — Dual-Track Call Recorder",
+    title: "Teanbris Studio — Dual-Track Call Recorder",
     description:
       "Join a live 2-speaker recording session directly in Google Chrome. Uncompressed Linear PCM WAV capture with zero cloud audio upload.",
     type: "website",

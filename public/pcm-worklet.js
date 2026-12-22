@@ -1,5 +1,5 @@
 /**
- * TwinTrack — Raw Linear PCM AudioWorklet Processor
+ * Teanbris Studio — Raw Linear PCM AudioWorklet Processor
  * Captures untouched mono Float32 samples and converts directly to Int16 PCM.
  * Zero lossy codec, zero MediaRecorder, zero processing.
  */

@@ -1900,7 +1900,7 @@ export function StudioRecorder() {
       </div>
 
       <footer className="py-5 text-center text-[11px] text-ink-muted">
-        TwinTrack · Client-Side Linear PCM WAV · Zero Cloud Audio Upload
+        Teanbris Studio · Client-Side Linear PCM WAV · Zero Cloud Audio Upload
       </footer>
     </div>
   );

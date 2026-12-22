@@ -54,11 +54,11 @@ export function HeaderBar({
           {/* Clean studio brand wordmark */}
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-xs font-bold text-white lg:hidden">
-              TT
+              TS
             </div>
             <div className="flex flex-col leading-none">
               <span className="text-[19px] font-bold tracking-[-0.04em] text-ink">
-                twintrack
+                teanbris
               </span>
               <span className="mt-0.5 text-[9.5px] font-medium tracking-[0.14em] uppercase text-ink-muted">
                 studio
